@@ -1,0 +1,23 @@
+/* Custom font styling */
+.mozilla-text {
+    font-family: "Mozilla Text", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+}
+
+.mozilla-text-bold {
+    font-family: "Mozilla Text", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 700;
+    font-style: normal;
+}
+
+/* Custom Tailwind configuration */
+:root {
+    --text: #d1d1d1;
+    --background: #121113;
+    --primary: #eb0000;
+    --secondary: #d7cbce;
+    --accent: #fa9600;
+}

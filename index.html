@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baztekhan Self-Defense Martial Arts Tournament - Sign Up</title>
+    <!-- Embedding the Mozilla Text font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mozilla+Text:wght@200..700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Custom Tailwind configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'text': '#d1d1d1',
+                        'background': '#121113',
+                        'primary': '#eb0000',
+                        'secondary': '#d7cbce',
+                        'accent': '#fa9600',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- External CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="background text-text mozilla-text min-h-screen flex items-center justify-center p-4">
+    <!-- Sign Up Form -->
+    <div id="signup-page" class="w-full max-w-md">
+        <div class="bg-background border-2 border-primary rounded-lg shadow-lg p-6">
+            <div class="text-center mb-6">
+                <h1 class="text-2xl md:text-3xl mozilla-text-bold text-primary mb-2">Baztekhan Tournament</h1>
+                <h2 class="text-xl md:text-2xl mozilla-text-bold">Registration Form</h2>
+                <p class="mt-2 text-secondary">Join the upcoming Self-Defense Martial Arts Tournament</p>
+            </div>
+            
+            <form id="signup-form" class="space-y-4">
+                <div>
+                    <label for="student-name" class="block mb-1 text-secondary">Student Name</label>
+                    <input type="text" id="student-name" required class="w-full px-4 py-2 bg-secondary text-background rounded border border-primary focus:outline-none focus:ring-2 focus:ring-accent">
+                </div>
+                
+                <div>
+                    <label for="age" class="block mb-1 text-secondary">Age</label>
+                    <input type="number" id="age" required class="w-full px-4 py-2 bg-secondary text-background rounded border border-primary focus:outline-none focus:ring-2 focus:ring-accent">
+                </div>
+                
+                <div>
+                    <label for="school" class="block mb-1 text-secondary">School</label>
+                    <input type="text" id="school" required class="w-full px-4 py-2 bg-secondary text-background rounded border border-primary focus:outline-none focus:ring-2 focus:ring-accent">
+                </div>
+                
+                <div>
+                    <label for="instructor" class="block mb-1 text-secondary">Instructor</label>
+                    <input type="text" id="instructor" required class="w-full px-4 py-2 bg-secondary text-background rounded border border-primary focus:outline-none focus:ring-2 focus:ring-accent">
+                </div>
+                
+                <div>
+                    <label for="guardian" class="block mb-1 text-secondary">Guardian Name</label>
+                    <input type="text" id="guardian" required class="w-full px-4 py-2 bg-secondary text-background rounded border border-primary focus:outline-none focus:ring-2 focus:ring-accent">
+                </div>
+                
+                <div class="pt-4">
+                    <button type="submit" class="w-full py-3 bg-primary text-text mozilla-text-bold rounded hover:bg-accent transition duration-300 border border-text">Submit Registration</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Thank You Page (Hidden by default) -->
+    <div id="thank-you-page" class="w-full max-w-md hidden">
+        <div class="bg-background border-2 border-primary rounded-lg shadow-lg p-6 text-center">
+            <div class="mb-6">
+                <h1 class="text-2xl md:text-3xl mozilla-text-bold text-accent mb-2">Thank You!</h1>
+                <h2 class="text-xl md:text-2xl mozilla-text-bold text-primary">Registration Successful</h2>
+                <p class="mt-4 text-secondary">Your registration for the Baztekhan Self-Defense Martial Arts Tournament has been submitted successfully.</p>
+            </div>
+            
+            <div id="confirmation-details" class="text-left bg-secondary bg-opacity-20 p-4 rounded mb-6">
+                <h3 class="mozilla-text-bold text-primary mb-2">Registration Details:</h3>
+                <p id="confirmation-name" class="mb-1"></p>
+                <p id="confirmation-age" class="mb-1"></p>
+                <p id="confirmation-school" class="mb-1"></p>
+                <p id="confirmation-instructor" class="mb-1"></p>
+                <p id="confirmation-guardian" class="mb-1"></p>
+            </div>
+            
+            <div class="pt-4">
+                <button id="back-button" class="w-full py-3 bg-primary text-text mozilla-text-bold rounded hover:bg-accent transition duration-300 border border-text">Sign Up Another Student</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Form submission handling
+        document.getElementById('signup-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const studentName = document.getElementById('student-name').value;
+            const age = document.getElementById('age').value;
+            const school = document.getElementById('school').value;
+            const instructor = document.getElementById('instructor').value;
+            const guardian = document.getElementById('guardian').value;
+            
+            // Send data to backend
+            fetch('/api/register', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    studentName,
+                    age,
+                    school,
+                    instructor,
+                    guardian
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    // Display confirmation details
+                    document.getElementById('confirmation-name').textContent = `Student Name: ${studentName}`;
+                    document.getElementById('confirmation-age').textContent = `Age: ${age}`;
+                    document.getElementById('confirmation-school').textContent = `School: ${school}`;
+                    document.getElementById('confirmation-instructor').textContent = `Instructor: ${instructor}`;
+                    document.getElementById('confirmation-guardian').textContent = `Guardian: ${guardian}`;
+                    
+                    // Show thank you page and hide signup form
+                    document.getElementById('signup-page').classList.add('hidden');
+                    document.getElementById('thank-you-page').classList.remove('hidden');
+                } else {
+                    alert('Registration failed: ' + data.error);
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Registration failed. Please try again.');
+            });
+        });
+        
+        // Back button functionality
+        document.getElementById('back-button').addEventListener('click', function() {
+            // Reset form
+            document.getElementById('signup-form').reset();
+            
+            // Show signup form and hide thank you page
+            document.getElementById('signup-page').classList.remove('hidden');
+            document.getElementById('thank-you-page').classList.add('hidden');
+        });
+    </script>
+</body>
+</html>

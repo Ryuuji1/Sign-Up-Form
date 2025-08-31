@@ -1,0 +1,13 @@
+{
+  "name": "baztekhan-tournament-registration",
+  "version": "1.0.0",
+  "description": "Registration system for Baztekhan Self-Defense Martial Arts Tournament",
+  "main": "standalone.html",
+  "scripts": {
+    "serve": "python -m http.server 8000 || echo 'Please install Python to run a local server'",
+    "open": "open http://localhost:8000/standalone.html",
+    "test": "open http://localhost:8000/test-google-script.html"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

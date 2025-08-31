@@ -1,0 +1,11 @@
+Your selected colors:
+
+    Text: #d1d1d1 - rgb(209, 209, 209) - hsl(0, 0%, 82%)
+    Background: #121113 - rgb(18, 17, 19) - hsl(270, 6%, 7%)
+    Primary: #eb0000 - rgb(235, 0, 0) - hsl(0, 100%, 46%)
+    Secondary: #d7cbce - rgb(215, 203, 206) - hsl(345, 13%, 82%)
+    Accent: #fa9600 - rgb(250, 150, 0) - hsl(36, 100%, 49%)
+
+Realtime Colors link for selected colors: https://www.realtimecolors.com/?colors=d1d1d1-121113-eb0000-d7cbce-fa9600&fonts=Inter-Inter
+
+Thanks for using RealtimeColors.com!
